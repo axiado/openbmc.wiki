@@ -49,19 +49,22 @@
 
 <img width="500" height="350" alt="image" src="https://github.com/user-attachments/assets/fad6117f-d4e3-4aaa-8564-aa32390faf5b" />
 
-> x3 Axiado patches information
+> x4 Axiado patches information
 
-<img width="1700" height="180" alt="image" src="https://github.com/user-attachments/assets/d8ead517-4953-45fb-b18a-ba07ad360ec7" />
+<img width="1700" height="180" alt="image" src="https://github.com/user-attachments/assets/9cd4ffce-faf9-41ea-8370-03789e171e5b" />
 
-| Item      | Description                                                         | Comment                                        |
-|-----------|---------------------------------------------------------------------|------------------------------------------------|
-|  patch 1  |  Remove FT232H, and modify gpio_server.py for fit LSTP GPIO control | N/A                                            |
-|  patch 2  |  Bugfix, ARM FVP emulator cannot terminate all XTERM terminals      | N/A                                            |
-|  patch 3  |  Remove FT232H, gpiochip index chnage from 3 to 0                   | The environment may vary depending on the user |
+
+| Item      | Description                                                                                                          |
+|-----------|----------------------------------------------------------------------------------------------------------------------|
+|  patch 1  |  [Feature] We do not use FT232H to our CI environment because Axiado HV-3 has GPIO interface to approach power control. We also need to modify ARM FVP gpio_server.py for fit LSTP GPIO control usage.                                                                     |
+|  patch 2  |  [Bugfix] After ARM FVP host booting into OS, use "ipmitool -I serial-basic -D /dev/ttyAMA2 power off" to power off host. ARM FVP host emulator cannot complete terminate all xterm windows and cause x86 ubuntu server out off memory.                                   |
+|  patch 3  |  [Bugfix] ARM FVP host emulator will be terminated while BMC reboot.                                                 |
+|  patch 4  |  [Bugfix 1] Incorrect "CurrentPowerState", "CurrentHostState" and "BootProgress" after BMC reboot. [Bugfix 2] IPMI over serial, MCTP over serial and SOL crashed after BMC reboot. [Bugfix 3] LAN over USB crashed after BMC reboot.                                         |
 
 > Attachment
 
-[ARM-FVP-source-package-axiado-modify.patch](https://github.com/user-attachments/files/34254867/ARM-FVP-source-package-axiado-modify.patch)
+[ARM-FVP-source-package-axiado-modify.patch](https://github.com/user-attachments/files/35310569/ARM-FVP-source-package-axiado-modify.patch)
+
 
 ---
 
